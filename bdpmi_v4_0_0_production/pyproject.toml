@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bdpmi-sovereign"
+version = "4.0.0"
+description = "BDPMI v4.0.0 Bicameral Deterministic-Probabilistic Machine Intelligence — Zero-FPU C11/Rust Kernels, Phonetic Procrustes, Rosenberg Formant DSP, Argon Gyro GYR-BN-072, 4D Tesseract Q32.32, Volumetric TIPA, Diffuser Router & MCP Server"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+ml = ["torch>=2.0"]
+plots = ["matplotlib>=3.7"]
+notebooks = ["nbformat>=5.9", "nbclient>=0.8", "ipykernel>=6.0"]
+
+[project.scripts]
+bdpmi-cli = "bdpmi_v4.cli:main"
+bdpmi-mcp-server = "bdpmi_v4.server:main_mcp_stdio"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

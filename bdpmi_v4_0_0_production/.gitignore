@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.o
+*.dylib
+*.dll
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+workspace_out/
+bdpmi_v4_workspace/
+.coverage
