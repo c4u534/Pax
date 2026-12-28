@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bdpmi-v5"
+version = "5.0.0"
+description = "BDPMI v5.0.0 — 8-Median Conical Gyroscopic Center-Core Multi-Model & Multi-Directional Semantic Architecture"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+hf = ["torch>=2.0", "transformers>=4.38"]
+
+[project.scripts]
+bdpmi-v5-cli = "bdpmi_v5.cli:main"
+bdpmi-v5-mcp-server = "bdpmi_v5.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
